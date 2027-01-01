@@ -1,0 +1,318 @@
+[
+  {
+    "id": "archer",
+    "label": "流光一箭",
+    "file": "archer.webm",
+    "width": 1920,
+    "height": 1080,
+    "frames": 912,
+    "seconds": 15.2,
+    "fps": 60,
+    "special": true
+  },
+  {
+    "id": "idle",
+    "label": "晃脚眨眼",
+    "file": "idle.webm",
+    "seconds": 15,
+    "fps": 60,
+    "frames": 900
+  },
+  {
+    "id": "feet",
+    "label": "低头看脚尖",
+    "file": "feet.webm",
+    "seconds": 6,
+    "fps": 60,
+    "frames": 360
+  },
+  {
+    "id": "look",
+    "label": "东张西望",
+    "file": "look.webm",
+    "seconds": 7,
+    "fps": 60,
+    "frames": 420
+  },
+  {
+    "id": "chin",
+    "label": "托腮发呆",
+    "file": "chin.webm",
+    "seconds": 8,
+    "fps": 60,
+    "frames": 480
+  },
+  {
+    "id": "butterfly",
+    "label": "指尖停蝶",
+    "file": "butterfly.webm",
+    "seconds": 8,
+    "fps": 60,
+    "frames": 480
+  },
+  {
+    "id": "pet",
+    "label": "摸头蹭蹭",
+    "file": "pet.webm",
+    "seconds": 4,
+    "fps": 60,
+    "frames": 240
+  },
+  {
+    "id": "stretch",
+    "label": "伸懒腰",
+    "file": "stretch.webm",
+    "seconds": 5,
+    "fps": 60,
+    "frames": 300
+  },
+  {
+    "id": "yawn",
+    "label": "打哈欠",
+    "file": "yawn.webm",
+    "seconds": 6,
+    "fps": 60,
+    "frames": 360
+  },
+  {
+    "id": "doze",
+    "label": "打盹惊醒",
+    "file": "doze.webm",
+    "seconds": 8,
+    "fps": 60,
+    "frames": 480
+  },
+  {
+    "id": "drift",
+    "label": "慢慢入睡",
+    "file": "drift.webm",
+    "seconds": 4,
+    "fps": 60,
+    "frames": 240
+  },
+  {
+    "id": "sleep",
+    "label": "安睡",
+    "file": "sleep.webm",
+    "seconds": 8,
+    "fps": 60,
+    "frames": 480
+  },
+  {
+    "id": "wake",
+    "label": "揉眼醒来",
+    "file": "wake.webm",
+    "seconds": 5,
+    "fps": 60,
+    "frames": 300
+  },
+  {
+    "id": "flow",
+    "label": "托腮、哈欠和伸懒腰",
+    "file": "flow.webm",
+    "seconds": 18,
+    "fps": 60,
+    "frames": 1080
+  },
+  {
+    "id": "kicks",
+    "label": "晃脚张望",
+    "file": "kicks.webm",
+    "fps": 60,
+    "frames": 720,
+    "seconds": 12.0,
+    "width": 1080
+  },
+  {
+    "id": "nuzzle",
+    "label": "摸头蹭蹭",
+    "file": "nuzzle.webm",
+    "fps": 60,
+    "frames": 240,
+    "seconds": 4.0,
+    "width": 1080
+  },
+  {
+    "id": "softblink",
+    "label": "轻眨眼",
+    "file": "softblink.webm",
+    "fps": 60,
+    "frames": 360,
+    "seconds": 6.0,
+    "width": 1080
+  },
+  {
+    "id": "watch",
+    "label": "左右张望",
+    "file": "watch.webm",
+    "fps": 60,
+    "frames": 480,
+    "seconds": 8.0,
+    "width": 1080
+  },
+  {
+    "id": "startle",
+    "label": "打盹后探头",
+    "file": "startle.webm",
+    "fps": 60,
+    "frames": 480,
+    "seconds": 8.0,
+    "width": 1080
+  },
+  {
+    "id": "bigyawn",
+    "label": "张嘴打哈欠",
+    "file": "bigyawn.webm",
+    "fps": 60,
+    "frames": 360,
+    "seconds": 6.0,
+    "width": 1080
+  },
+  {
+    "id": "nodoff",
+    "label": "困倦入睡",
+    "file": "nodoff.webm",
+    "fps": 60,
+    "frames": 405,
+    "seconds": 6.75,
+    "width": 1080
+  },
+  {
+    "id": "dream",
+    "label": "梦中晃头",
+    "file": "dream.webm",
+    "fps": 60,
+    "frames": 560,
+    "seconds": 9.333333333333334,
+    "width": 1080
+  },
+  {
+    "id": "rouse",
+    "label": "睡眼初醒",
+    "file": "rouse.webm",
+    "fps": 60,
+    "frames": 180,
+    "seconds": 3.0,
+    "width": 1080
+  },
+  {
+    "id": "wave",
+    "label": "挥手问好",
+    "file": "wave.webm",
+    "fps": 60,
+    "frames": 360,
+    "seconds": 6.0,
+    "width": 1080,
+    "batch": 2
+  },
+  {
+    "id": "pat",
+    "label": "轻拍裙摆",
+    "file": "pat.webm",
+    "fps": 60,
+    "frames": 360,
+    "seconds": 6.0,
+    "width": 1080,
+    "batch": 2
+  },
+  {
+    "id": "wink",
+    "label": "眨眼翘脚",
+    "file": "wink.webm",
+    "fps": 60,
+    "frames": 360,
+    "seconds": 6.0,
+    "width": 1080,
+    "batch": 2
+  },
+  {
+    "id": "breeze",
+    "label": "微风拂发",
+    "file": "breeze.webm",
+    "fps": 60,
+    "frames": 360,
+    "seconds": 6.0,
+    "width": 1080,
+    "batch": 2
+  },
+  {
+    "id": "ribbon",
+    "label": "整理蝴蝶结",
+    "file": "ribbon.webm",
+    "fps": 60,
+    "frames": 360,
+    "seconds": 6.0,
+    "width": 1080,
+    "batch": 2
+  },
+  {
+    "id": "shy",
+    "label": "掩嘴偷笑",
+    "file": "shy.webm",
+    "fps": 60,
+    "frames": 360,
+    "seconds": 6.0,
+    "width": 1080,
+    "batch": 2
+  },
+  {
+    "id": "invite",
+    "label": "拍拍身边",
+    "file": "invite.webm",
+    "fps": 60,
+    "frames": 360,
+    "seconds": 6.0,
+    "width": 1080,
+    "batch": 2
+  },
+  {
+    "id": "hum",
+    "label": "点头哼歌",
+    "file": "hum.webm",
+    "fps": 60,
+    "frames": 388,
+    "seconds": 6.466666666666667,
+    "width": 1080,
+    "batch": 2
+  },
+  {
+    "id": "shake",
+    "label": "摇头浅笑",
+    "file": "shake.webm",
+    "fps": 60,
+    "frames": 382,
+    "seconds": 6.366666666666666,
+    "width": 1080,
+    "batch": 2
+  },
+  {
+    "id": "sneeze",
+    "label": "忍住喷嚏",
+    "file": "sneeze.webm",
+    "fps": 60,
+    "frames": 360,
+    "seconds": 6.0,
+    "width": 1080,
+    "batch": 2
+  },
+  {
+    "id": "chilly",
+    "label": "缩肩收脚",
+    "file": "chilly.webm",
+    "fps": 60,
+    "frames": 360,
+    "seconds": 6.0,
+    "width": 1080,
+    "batch": 2
+  },
+  {
+    "id": "cheer",
+    "label": "握拳打气",
+    "file": "cheer.webm",
+    "fps": 60,
+    "frames": 360,
+    "seconds": 6.0,
+    "width": 1080,
+    "batch": 2
+  }
+]
