@@ -14,64 +14,48 @@ test('任务栏和显示器负坐标',()=>{
     assert.ok(b.x+b.width<=0)
   }
 })
-test('互动、犯困和循环',()=>{
-  const a=activity(()=>.2)
-  let x='idle'
-  const ids=Array.from({length:14},()=>x=a.next(x,true))
-  assert.deepEqual(ids,['feet','idle','look','idle','butterfly','idle','idle','flow','doze','drift','sleep','sleep','sleep','sleep'])
-  assert.equal(tapAction(x,'head'),'wake')
-  a.reset()
-  assert.equal(a.next('wake',true),'idle')
-  assert.equal(a.next('idle',false),'idle')
-  assert.equal(a.demo(),'flow')
-  assert.equal(a.next('flow',false),'doze')
-  a.reset()
-  assert.equal(a.next('pet',true),'idle')
-  assert.equal(tapAction('idle','head'),'pet')
-  assert.equal(tapAction('idle','body'),'butterfly')
-  assert.equal(tapAction('butterfly','body'),'stretch')
+test('素材、菜单与文件只包含两批原片和流光一箭',()=>{
+  const fs=require('node:fs')
+  const clips=require('./assets/actions.json')
+  const expected='archer softblink watch bigyawn nodoff dream wave pat wink breeze ribbon shy invite hum shake sneeze chilly cheer'.split(' ')
+  assert.deepEqual(clips.map(c=>c.id),expected)
+  assert.deepEqual(clips.filter(c=>c.special).map(c=>c.id),['archer'])
+  assert.deepEqual(clips.map(c=>c.file),expected.map(id=>id+'.webm'))
+  assert.deepEqual(fs.readdirSync(__dirname+'/assets').filter(f=>f.endsWith('.webm')).sort(),clips.map(c=>c.file).sort())
 })
-
-
-
-test('高清动作演示及唤醒',()=>{
-  const {sequence}=require('./logic.cjs')
-  const a=activity(()=>.15)
-  let current=a.showcase()
-  for (const id of sequence) {
-    assert.equal(current,id)
-    current=a.next(id,false,true)
+test('每个动作的点击、唤醒、关闭自主活动和播放结束都只使用现有原片',()=>{
+  const ids=require('./assets/actions.json').map(c=>c.id)
+  for (const id of ids){
+    for(const zone of ['head','body']) assert.ok(ids.includes(tapAction(id,zone)))
+    for(const auto of [true,false]) assert.ok(ids.includes(activity().next(id,auto)))
   }
-  assert.equal(current,'softblink')
-  assert.equal(tapAction('dream','head',true),'rouse')
-  assert.equal(tapAction('kicks','head',true),'nuzzle')
-  a.reset()
-  current='kicks'
-  const seen=[]
-  for(let j=0;j<34;j++){seen.push(current);current=a.next(current,true,true)}
-  for(const id of ['watch','startle','bigyawn','nodoff','dream'])assert.ok(seen.includes(id))
-  assert.equal(current,'dream')
-  assert.equal(a.next('dream',false,true),'dream')
+  assert.equal(tapAction('dream','head'),'softblink')
+  assert.equal(tapAction('nodoff','body'),'softblink')
+  assert.equal(tapAction('softblink','head'),'shy')
+  assert.equal(tapAction('shy','head'),'wink')
+  assert.equal(tapAction('softblink','body'),'wave')
+  assert.equal(tapAction('wave','body'),'cheer')
+  assert.equal(activity().next('archer',true),'softblink')
+  assert.equal(activity().next('softblink',false),'softblink')
 })
-
-test('两组高清连播和自主轮换',()=>{
-  const {latest,sequence}=require('./logic.cjs')
-  const hd=require('./assets/actions.json').filter(a=>a.width===1080)
-  assert.deepEqual(new Set(sequence),new Set(hd.map(a=>a.id)))
+test('两批视频自主轮换和入睡',()=>{
+  const {latest}=require('./logic.cjs')
   assert.equal(latest.length,12)
   for(const seed of [.01,.34,.75,.9999]){
     const a=activity(()=>seed)
     let id=a.showcase(latest)
-    for (const k of latest){assert.equal(id,k);id=a.next(k,false,true)}
+    for (const k of latest){assert.equal(id,k);id=a.next(k,false)}
     assert.equal(id,'softblink')
-    id='kicks'
     const seen=[]
     for(let i=0;i<34;i++){
-      id=a.next(id,true,true)
-      if(latest.includes(id)) seen.push(id)
+      id=a.next(id,true)
+      seen.push(id)
     }
-    assert.deepEqual(seen.slice().sort(),latest.slice().sort())
-    assert.equal(id,'dream')
+    assert.deepEqual(seen.filter(k=>latest.includes(k)).sort(),latest.slice().sort())
+    assert.deepEqual(seen.slice(28,32),['bigyawn','nodoff','dream','dream'])
+    assert.ok(seen.includes('watch'))
+    a.reset()
+    assert.equal(a.next('dream',false),'dream')
   }
 })
 

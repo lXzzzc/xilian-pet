@@ -21,52 +21,34 @@ function position(b, display, dock) {
   return fitWindow({...b,y}, display.bounds)
 }
 const actions = require('./assets/actions.json')
-const actionList = actions.filter(a=>!a.special)
-  .sort((a,b)=>Number(b.width===1080)-Number(a.width===1080))
-  .map(({id,label})=>({id,label:id==='pet' ? label+'（经典）' : label}))
+const actionList = actions.filter(a=>!a.special).map(({id,label})=>({id,label}))
 const latest = actions.filter(a=>a.batch===2).map(a=>a.id)
-const sequence = ['kicks','nuzzle','softblink','watch','startle',...latest,'bigyawn','nodoff','dream','rouse']
-function tapAction(current,zone,hd=false) {
-  if (['dream','nodoff'].includes(current)) return 'rouse'
-  if (['sleep','drift','doze'].includes(current)) return 'wake'
-  if (zone==='head') return hd ? 'nuzzle' : 'pet'
-  return current==='butterfly' ? 'stretch' : 'butterfly'
+function tapAction(current,zone) {
+  if (current==='dream' || current==='nodoff') return 'softblink'
+  if (zone==='head') return current==='shy' ? 'wink' : 'shy'
+  return current==='wave' ? 'cheer' : 'wave'
 }
-const bedtime=['flow','doze','drift','sleep']
 function activity(random=Math.random) {
   let turns=0, queue=[], bag=[]
   function reset(){ turns=0; queue=[] }
-  function demo(){ reset(); queue=bedtime.slice(1); return bedtime[0] }
-  function showcase(ids=sequence){
+  function showcase(ids){
     reset()
     queue=ids.slice(1)
     return ids[0]
   }
-  function next(id,auto,hd=false) {
+  function next(id,auto) {
     if(queue.length) return queue.shift()
     if(id==='nodoff'||id==='dream') return 'dream'
-    if(hd && !['drift','sleep'].includes(id)){
-      if(!auto) return 'softblink'
-      if(!['kicks','softblink'].includes(id)) return turns%2 ? 'softblink' : 'kicks'
-      turns++
-      if(turns===4) return 'watch'
-      if(turns===10) return 'startle'
-      if(turns>=15){ reset(); queue=['nodoff','dream']; return 'bigyawn' }
-      if(!bag.length) bag=latest.slice()
-      return bag.splice(Math.floor(random()*bag.length),1)[0]
-    }
-    if(id==='sleep'||id==='drift') return 'sleep'
-    if(!auto || id!=='idle') return 'idle'
+    if(!auto || id!=='softblink') return 'softblink'
     turns++
-    if(turns===1) return 'feet'
-    if(turns===2) return 'look'
-    if(turns===3) return random()<.55 ? 'butterfly' : 'stretch'
-    if(turns===4) return 'idle'
-    return demo()
+    if(turns===4 || turns===10) return 'watch'
+    if(turns>=15){ reset(); queue=['nodoff','dream']; return 'bigyawn' }
+    if(!bag.length) bag=latest.slice()
+    return bag.splice(Math.floor(random()*bag.length),1)[0]
   }
-  return {next,reset,demo,showcase}
+  return {next,reset,showcase}
 }
-module.exports={actionList,seat,fitWindow,anchoredResize,seatY,position,activity,tapAction,sequence,latest}
+module.exports={actionList,seat,fitWindow,anchoredResize,seatY,position,activity,tapAction,latest}
 
 
 // Match the seated figure in the wide clip to the ordinary square pet.

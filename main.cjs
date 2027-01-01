@@ -9,7 +9,7 @@ const base = path.join(app.getPath('appData'), qa ? 'Xilian-Sitting-QA' : 'Xilia
 app.setPath('userData', base)
 const settingsFile = path.join(base, 'window.json')
 const original = path.join(__dirname, 'source', '昔涟-Q版原图.png')
-let win, tray, drag, ignore = false, current = 'idle', paused = false
+let win, tray, drag, ignore = false, current = 'softblink', paused = false
 const routine=activity()
 let reserved=null
 let normal=null
@@ -38,7 +38,7 @@ function layout(id){
     if(qa) verification.restored=win.getBounds()
   }
 }
-let cfg = { hd:true, dock:true, size: 192, pinned: true, random: true }
+let cfg = { dock:true, size: 192, pinned: true, random: true }
 const sizes = [192, 240, 288, 360, 432]
 try {
   const saved = JSON.parse(fs.readFileSync(settingsFile, 'utf8'))
@@ -139,17 +139,17 @@ function bind() {
       save()
     } else {
       routine.reset()
-      play(tapAction(current,tap,cfg.hd))
+      play(tapAction(current,tap))
     }
   })
   event('current', id => { if (actions.some(a => a.id === id)){layout(id); current=id} })
   event('warm', id => {
     if (id!==current || reserved || paused) return
-    reserved={from:id, next:routine.next(id,cfg.random,cfg.hd)}
+    reserved={from:id, next:routine.next(id,cfg.random)}
     win.webContents.send('prepare',reserved)
   })
   event('next', id => {
-    if (id === current && !paused) play(reserved?.from===id ? reserved.next : routine.next(current,cfg.random,cfg.hd))
+    if (id === current && !paused) play(reserved?.from===id ? reserved.next : routine.next(current,cfg.random))
   })
 }
 function create() {
@@ -175,7 +175,7 @@ function create() {
     tray.on('right-click', () => tray.popUpContextMenu(menu()))
     win.once('ready-to-show', show)
   }
-  win.loadFile(path.join(__dirname, 'index.html'), {query: {special:process.argv.includes('--archer')?'1':'0',verify: qa ? '1' : '0', hd: cfg.hd?'1':'0'}})
+  win.loadFile(path.join(__dirname, 'index.html'), {query: {special:process.argv.includes('--archer')?'1':'0',verify: qa ? '1' : '0'}})
   if (qa) {
     ipcMain.on('qaPause', (_,v) => {
       if(v==='startup'){

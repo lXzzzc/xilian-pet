@@ -11,128 +11,6 @@
     "special": true
   },
   {
-    "id": "idle",
-    "label": "晃脚眨眼",
-    "file": "idle.webm",
-    "seconds": 15,
-    "fps": 60,
-    "frames": 900
-  },
-  {
-    "id": "feet",
-    "label": "低头看脚尖",
-    "file": "feet.webm",
-    "seconds": 6,
-    "fps": 60,
-    "frames": 360
-  },
-  {
-    "id": "look",
-    "label": "东张西望",
-    "file": "look.webm",
-    "seconds": 7,
-    "fps": 60,
-    "frames": 420
-  },
-  {
-    "id": "chin",
-    "label": "托腮发呆",
-    "file": "chin.webm",
-    "seconds": 8,
-    "fps": 60,
-    "frames": 480
-  },
-  {
-    "id": "butterfly",
-    "label": "指尖停蝶",
-    "file": "butterfly.webm",
-    "seconds": 8,
-    "fps": 60,
-    "frames": 480
-  },
-  {
-    "id": "pet",
-    "label": "摸头蹭蹭",
-    "file": "pet.webm",
-    "seconds": 4,
-    "fps": 60,
-    "frames": 240
-  },
-  {
-    "id": "stretch",
-    "label": "伸懒腰",
-    "file": "stretch.webm",
-    "seconds": 5,
-    "fps": 60,
-    "frames": 300
-  },
-  {
-    "id": "yawn",
-    "label": "打哈欠",
-    "file": "yawn.webm",
-    "seconds": 6,
-    "fps": 60,
-    "frames": 360
-  },
-  {
-    "id": "doze",
-    "label": "打盹惊醒",
-    "file": "doze.webm",
-    "seconds": 8,
-    "fps": 60,
-    "frames": 480
-  },
-  {
-    "id": "drift",
-    "label": "慢慢入睡",
-    "file": "drift.webm",
-    "seconds": 4,
-    "fps": 60,
-    "frames": 240
-  },
-  {
-    "id": "sleep",
-    "label": "安睡",
-    "file": "sleep.webm",
-    "seconds": 8,
-    "fps": 60,
-    "frames": 480
-  },
-  {
-    "id": "wake",
-    "label": "揉眼醒来",
-    "file": "wake.webm",
-    "seconds": 5,
-    "fps": 60,
-    "frames": 300
-  },
-  {
-    "id": "flow",
-    "label": "托腮、哈欠和伸懒腰",
-    "file": "flow.webm",
-    "seconds": 18,
-    "fps": 60,
-    "frames": 1080
-  },
-  {
-    "id": "kicks",
-    "label": "晃脚张望",
-    "file": "kicks.webm",
-    "fps": 60,
-    "frames": 720,
-    "seconds": 12.0,
-    "width": 1080
-  },
-  {
-    "id": "nuzzle",
-    "label": "摸头蹭蹭",
-    "file": "nuzzle.webm",
-    "fps": 60,
-    "frames": 240,
-    "seconds": 4.0,
-    "width": 1080
-  },
-  {
     "id": "softblink",
     "label": "轻眨眼",
     "file": "softblink.webm",
@@ -145,15 +23,6 @@
     "id": "watch",
     "label": "左右张望",
     "file": "watch.webm",
-    "fps": 60,
-    "frames": 480,
-    "seconds": 8.0,
-    "width": 1080
-  },
-  {
-    "id": "startle",
-    "label": "打盹后探头",
-    "file": "startle.webm",
     "fps": 60,
     "frames": 480,
     "seconds": 8.0,
@@ -184,15 +53,6 @@
     "fps": 60,
     "frames": 560,
     "seconds": 9.333333333333334,
-    "width": 1080
-  },
-  {
-    "id": "rouse",
-    "label": "睡眼初醒",
-    "file": "rouse.webm",
-    "fps": 60,
-    "frames": 180,
-    "seconds": 3.0,
     "width": 1080
   },
   {

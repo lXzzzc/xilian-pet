@@ -54,7 +54,7 @@ async function switchTo(id) {
   } catch (e) {
     if (request !== generation) return
     if (test) throw e
-    if (id !== 'idle') return switchTo('idle')
+    if (id !== 'softblink') return switchTo('softblink')
     active?.classList.remove('active')
     active = null
     poster.hidden = false
@@ -163,7 +163,7 @@ async function verify() {
     await switchTo(clip.id)
     await waitFor(()=>active.currentTime>.12)
     readMask()
-    if (active.videoWidth !== (clip.width||640) || active.videoHeight !== (clip.height||clip.width||640) || active.currentTime <= 0 || pixels[3] !== 0 ||
+    if (active.videoWidth !== clip.width || active.videoHeight !== (clip.height||clip.width) || active.currentTime <= 0 || pixels[3] !== 0 ||
         pixels[(48*96+(clip.special?69:48))*4+3]<100 || videos.filter(v=>!v.paused).length !== 1) throw Error('渲染检查失败 '+clip.id+' '+JSON.stringify([clip.width,active.videoWidth,active.videoHeight,active.currentTime,pixels[3],pixels[(48*96+(clip.special?69:48))*4+3],videos.filter(v=>!v.paused).length]))
     results.push({id:clip.id, width:active.videoWidth, time:active.currentTime, corner:pixels[3], center:pixels[(48*96+(clip.special?69:48))*4+3]})
   }
@@ -174,9 +174,8 @@ async function verify() {
   if (hit({clientX:1,clientY:1}) || !hit({clientX:innerWidth/2,clientY:innerHeight/2})) throw Error('命中检测失败 '+[innerWidth,innerHeight,pixels[3],pixels[(48*96+48)*4+3]])
   await switchTo('dream')
   send('down'); send('up','head')
-  await waitFor(()=>current==='rouse')
-  await switchTo('sleep')
-  for (const [zone,expected] of [['head','wake'],['head',params.get('hd')==='1'?'nuzzle':'pet'],['body','butterfly'],['body','stretch']]) {
+  await waitFor(()=>current==='softblink')
+  for (const [zone,expected] of [['head','shy'],['head','wink'],['body','wave'],['body','cheer']]) {
     send('down')
     send('up',zone)
     await waitFor(()=>current===expected)
@@ -194,7 +193,7 @@ async function verify() {
   send('qaPause',false)
   await waitFor(()=>!active.paused)
   send('next',current)
-  await waitFor(()=>current===(params.get('hd')==='1'?'kicks':'idle'))
+  await waitFor(()=>current==='softblink')
   const batch=library.filter(c=>c.batch===2).map(c=>c.id)
   const demoIds=library.filter(c=>!c.special).map(c=>c.id)
   for (const id of demoIds){
@@ -227,13 +226,13 @@ async function verify() {
   stats.decoded=quality.totalVideoFrames
   stats.dropped=quality.droppedVideoFrames
   if(stats.rate!==1 || Math.abs(stats.duration-15.2)>.04 || Math.abs(stats.elapsed-stats.media)>2)throw Error('播放速率异常 '+JSON.stringify(stats))
-  await waitFor(()=>current===(params.get('hd')==='1'?'kicks':'idle') && Math.abs(innerWidth-innerHeight)<3)
+  await waitFor(()=>current==='softblink' && Math.abs(innerWidth-innerHeight)<3)
   send('report',{stats,clips:results,menu:demoIds,batch,hits,timings,taps:true,mask:true,pause:true,returnToIdle:true})
 }
 async function init() {
   library = await (await fetch('assets/actions.json')).json()
   if (test) return verify()
-  await switchTo(params.get('special')==='1'?'archer':params.get('hd')==='1'?'kicks':'flow')
+  await switchTo(params.get('special')==='1'?'archer':'softblink')
 }
 init().catch(error => { if (test) send('report',{error:String(error)}) })
 
